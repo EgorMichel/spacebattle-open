@@ -9,10 +9,6 @@ enum ShotResult {
     FIRST_TURN
 };
 
-struct Point {
-    int x, y;
-};
-
 const int FIELD_SIZE = 13;
 const int GROUPS_NUM = 6;
 const int FLEET_PATTERN[GROUPS_NUM][3] = { {1, 1, 4},

@@ -23,8 +23,23 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="../bot/Bot.hpp" />
+		<Unit filename="../bot/InvalidBot.cpp" />
+		<Unit filename="../bot/InvalidBot.hpp" />
+		<Unit filename="../bot/MyBot.cpp" />
+		<Unit filename="../bot/MyBot.hpp" />
 		<Unit filename="../engine/Engine.cpp" />
-		<Unit filename="Profiler.cpp" />
+		<Unit filename="../engine/Engine.hpp" />
+		<Unit filename="../engine/Field.cpp" />
+		<Unit filename="../engine/Field.hpp" />
+		<Unit filename="../engine/Point.cpp" />
+		<Unit filename="../engine/Point.hpp" />
+		<Unit filename="../engine/Profiler.cpp" />
+		<Unit filename="../engine/Profiler.hpp" />
+		<Unit filename="../engine/TypesAndConsts.hpp" />
+		<Unit filename="Profiler_windows.cpp" />
+		<Unit filename="Profiler_windows.hpp" />
+		<Unit filename="main.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

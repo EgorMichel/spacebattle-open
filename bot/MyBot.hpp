@@ -1,12 +1,28 @@
 // This is your Bot. 
 
-class MyBot {
-public:
-    // Your Bot must be inherited from Bot class that has two 
-    // pure virtual methods. Implement them so that the 
-    // profiler can use it.
+#include "Bot.hpp"
+#include <array>
+#include <cstdlib>
+
+class MyBot : public Bot {
+private:
+    // For shooting strategy
+    int currentX;
+    int currentY;
+    bool huntMode;
+    std::array<std::array<bool, FIELD_SIZE>, FIELD_SIZE> shotGrid;
     
-    //virtual ~MyBot();
-    //virtual void deploy(Field& field) override;
-    //virtual Point shoot(ShotResult previousShot) override;
+    // Stack for targeting mode (when we hit a ship)
+    struct Target {
+        int x, y;
+        int dx, dy;  // direction we're exploring
+    };
+    std::array<Target, 20> targetStack;
+    int stackTop;
+    
+public:
+    MyBot();
+    virtual ~MyBot() override;
+    virtual void deploy(Field& field) override;
+    virtual Point shoot(ShotResult previousShot) override;
 };

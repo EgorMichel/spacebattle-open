@@ -1,0 +1,20 @@
+```
+# CMake build artifacts
+profiler_linux/build/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+cmake.check_cache
+progress.marks
+*.cmake
+*.bin
+*.o
+*.d
+*.log
+Log.txt
+
+# Executables
+Profiler
+a.out
+```

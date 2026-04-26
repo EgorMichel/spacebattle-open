@@ -21,7 +21,7 @@ private:
     void setField(Field& src);
 
     Engine();
-    std::tuple<bool, std::string> setFromDeploy(const Bot& bot);
+    std::tuple<bool, std::string> setFromDeploy(Bot& bot);
     ShotResult makeShot(Point<int> shot);
     Field& getField();
 public:
@@ -30,6 +30,7 @@ public:
     bool checkField(string &err_mes); //checking of fleet deployment; /err_mes/ - is string for error output
 
     friend class Profiler<int>;
+    friend class Profiler<char>;
 };
 
 #endif

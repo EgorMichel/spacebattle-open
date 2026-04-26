@@ -233,7 +233,7 @@ ShotResult Engine::makeShot(Point<int> shot)
     return MISS;
 }
 
-std::tuple<bool, std::string> Engine::setFromDeploy(const Bot& bot) {
+std::tuple<bool, std::string> Engine::setFromDeploy(Bot& bot) {
     bot.deploy(field);
     std::string err;
     auto res = checkField(err);

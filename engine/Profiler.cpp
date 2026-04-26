@@ -33,12 +33,12 @@ template <typename T>
 void Profiler<T>::drop() {}
 
 template <typename T>
-Profiler<T>::Result Profiler<T>::AShootsD(Bot& attacker, const Bot& defender)
+typename Profiler<T>::Result Profiler<T>::AShootsD(Bot& attacker, const Bot& defender)
 {
     Field field;
 
     Engine& eng = Engine::get_engine();
-    eng.setFromDeploy(defender);
+    eng.setFromDeploy(const_cast<Bot&>(defender));
     ShotResult prevShot = FIRST_TURN;
 
     drop(); 
@@ -69,7 +69,7 @@ Profiler<T>::Result Profiler<T>::AShootsD(Bot& attacker, const Bot& defender)
 }
 
 template <typename T>
-Profiler<T>::Result Profiler<T>::SwitchModes()
+typename Profiler<T>::Result Profiler<T>::SwitchModes()
 {
     int mode;
     cout << "\nEnter mode number: " << endl;
@@ -86,24 +86,20 @@ Profiler<T>::Result Profiler<T>::SwitchModes()
         }
         case 1:
         {
-            MyBot<Field, Point> attacker;
+            MyBot attacker;
             InvalidBot defender;
-            attacker >> status;
             return AShootsD(attacker,defender);
         }
         case 2:
         {
             InvalidBot attacker;
-            MyBot<Field, Point> defender;
-            defender >> status;
+            MyBot defender;
             return AShootsD(attacker,defender);
         }
         case 3:
         {
-            MyBot<Field, Point> attacker;
-            MyBot<Field, Point> defender;
-            attacker >> status;
-            defender >> status;
+            MyBot attacker;
+            MyBot defender;
             return AShootsD(attacker,defender);
         }
         default:
@@ -117,4 +113,4 @@ Profiler<T>::Result Profiler<T>::SwitchModes()
     }
 }
 
-template class Profiler<char>;
+template class Profiler<int>;

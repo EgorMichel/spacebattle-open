@@ -1,6 +1,7 @@
 #include "InvalidBot.hpp"
 
 int InvalidBot::counter = -1;
+vector<int> InvalidBot::moves;
 
 InvalidBot::~InvalidBot() {}
 
@@ -22,7 +23,7 @@ Point<int> InvalidBot::shoot(ShotResult previousShot) {
     }
 }
 
-void InvalidBot::deploy(Field& field) const {
+void InvalidBot::deploy(Field& field) {
     for(size_t i = 0; i<FIELD_SIZE; i++){
          for(size_t j = 0; j<FIELD_SIZE; j++){
             field[i][j] = 'o';

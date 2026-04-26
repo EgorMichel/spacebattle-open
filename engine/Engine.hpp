@@ -1,9 +1,9 @@
 #ifndef ENGINE
 #define ENGINE
 
-#include "Profiler.h"
-#include "Field.h"
-#include "Point.h"
+#include "Profiler.hpp"
+#include "Field.hpp"
+#include "Point.hpp"
 #include "../bot/Bot.hpp"
 #include <string>
 #include <tuple>

@@ -1,18 +1,20 @@
-#include "Engine.h"
+#include "Engine.hpp"
+
+Engine::Engine() {}
 
 
-void Engine::setField(array< array<char, FIELD_SIZE>, FIELD_SIZE>& src) 
+Engine& Engine::get_engine()
 {
-    for (int i = 0; i < FIELD_SIZE; i++)
-    {
-        for (int j = 0; j < FIELD_SIZE; j++)
-        {
-            this->field[i][j] = src[i][j];
-        }
-    }
+    static Engine the_engine;
+    return the_engine;
 }
 
-array< array<char, FIELD_SIZE>, FIELD_SIZE> & Engine::getField()
+void Engine::setField(Field& src) 
+{
+    field = src;
+}
+
+Field& Engine::getField()
 {
     return (this->field);
 }
@@ -104,10 +106,10 @@ bool Engine::checkField(string &err_mes)
     return true;
 }
 
-bool Engine::ShipIsDead(Point shot)
+bool Engine::ShipIsDead(Point<int> shot)
 {
-    int x = shot.x;
-    int y = shot.y;
+    int x = shot.get_x();
+    int y = shot.get_y();
 
     switch (this->field[x][y])
     {
@@ -125,65 +127,49 @@ bool Engine::ShipIsDead(Point shot)
             field[x][y] = '0';
             if (x > 0 && y > 0)
             {
-                Point tmp;
-                tmp.x = x-1;
-                tmp.y = y-1;
+                Point tmp(x - 1, y - 1);
                 if (!ShipIsDead(tmp))
                     return false;
             }
             if (y > 0)
             {
-                Point tmp;
-                tmp.x = x;
-                tmp.y = y-1;
+                Point tmp(x, y - 1);
                 if (!ShipIsDead(tmp))
                     return false;
             }
             if (y > 0 && x < FIELD_SIZE - 1)
             {
-                Point tmp;
-                tmp.x = x+1;
-                tmp.y = y-1;
+                Point tmp(x + 1, y - 1);
                 if (!ShipIsDead(tmp))
                     return false;
             }
             if (x < FIELD_SIZE - 1)
             {
-                Point tmp;
-                tmp.x = x+1;
-                tmp.y = y;
+                Point tmp(x + 1, y);
                 if (!ShipIsDead(tmp))
                     return false;
             }
             if (x < FIELD_SIZE - 1 && y < FIELD_SIZE - 1)
             {
-                Point tmp;
-                tmp.x = x+1;
-                tmp.y = y+1;
+                Point tmp(x + 1, y + 1);
                 if (!ShipIsDead(tmp))
                     return false;
             }
             if (y < FIELD_SIZE - 1)
             {
-                Point tmp;
-                tmp.y = y+1;
-                tmp.x = x;
+                Point tmp(x, y + 1);
                 if (!ShipIsDead(tmp))
                     return false;
             }
             if (y < FIELD_SIZE - 1 && x > 0)
             {
-                Point tmp;
-                tmp.x = x-1;
-                tmp.y = y+1;
+                Point tmp(x - 1, y + 1);
                 if (!ShipIsDead(tmp))
                     return false;
             }
             if (x > 0)
             {
-                Point tmp;
-                tmp.x = x-1;
-                tmp.y = y;
+                Point tmp(x - 1, y);
                 if (!ShipIsDead(tmp))
                     return false;
             }
@@ -192,10 +178,10 @@ bool Engine::ShipIsDead(Point shot)
     return true;
 }
 
-ShotResult Engine::makeShot(Point shot)
+ShotResult Engine::makeShot(Point<int> shot)
 {
-    int x = shot.x;
-    int y = shot.y;
+    int x = shot.get_x();
+    int y = shot.get_y();
 
     switch (this->field[x][y])
     {
@@ -245,4 +231,11 @@ ShotResult Engine::makeShot(Point shot)
         }
     }
     return MISS;
+}
+
+std::tuple<bool, std::string> Engine::setFromDeploy(const Bot& bot) {
+    bot.deploy(field);
+    std::string err;
+    auto res = checkField(err);
+    return {res, err};
 }

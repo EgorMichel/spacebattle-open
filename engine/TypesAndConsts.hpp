@@ -1,16 +1,14 @@
 #ifndef TYPES
 #define TYPES
 
+#define i j
+
 enum ShotResult {
     MISS,
     HIT,
     KILL,
     WIN,
     FIRST_TURN
-};
-
-struct Point {
-    int x, y;
 };
 
 const int FIELD_SIZE = 13;

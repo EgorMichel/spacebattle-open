@@ -1,13 +1,13 @@
- #ifndef PROFILER_LINUX
- #define PROFILER_LINUX
+#ifndef PROFILER_LINUX
+#define PROFILER_LINUX
 
-#include"../engine/Profiler.hpp"
- 
+#include "../engine/Profiler.hpp"
+
 class Profiler_linux : public Profiler<int> {
 private:
     void Log(Field& field);
-    void PrintField(const Field& field); 
+    void PrintField(const Field& field);
     void drop() override;
-}; 
+};
 
-#endif 
+#endif

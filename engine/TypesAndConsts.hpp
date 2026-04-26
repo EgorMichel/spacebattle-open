@@ -1,8 +1,6 @@
 #ifndef TYPES
 #define TYPES
 
-#define i j
-
 enum ShotResult {
     MISS,
     HIT,

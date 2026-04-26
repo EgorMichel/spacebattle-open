@@ -6,9 +6,10 @@
 #include "../bot/MyBot.hpp"
 
 #include <iostream>
-#include <fstream>
 #include <ncurses.h>
 #include <array>
+#include <fstream>
+
 #define DEBUG false
 
 using std::array;
@@ -90,22 +91,22 @@ void Profiler_linux::PrintField(const Field& field)
 
     attron(COLOR_PAIR(2));
     mvaddstr(1, 40, "Press 'Space' to continue");
-     attron(COLOR_PAIR(3));
+    attron(COLOR_PAIR(3));
     mvaddstr(3, 40, "s - alive ship");
     attron(COLOR_PAIR(4));
     mvaddstr(5, 40, "h - hitten ship");
     attron(COLOR_PAIR(6));
     mvaddstr(7, 40, "x - missed shoot");
     attron(COLOR_PAIR(1));
-     mvaddstr(9, 40, "o - field");
+    mvaddstr(9, 40, "o - field");
     attron(COLOR_PAIR(5));
     mvaddstr(11, 40, "k - killed ship");
     getch();
-     refresh();
+    refresh();
     endwin();
 }
 
 void Profiler_linux::drop()
 {
-     move(0, 0);
+    move(0, 0);
 }

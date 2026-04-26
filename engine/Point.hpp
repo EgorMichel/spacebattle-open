@@ -20,10 +20,10 @@ public:
 };
 
 template <typename T> 
-Point::Point() : Point(0, 0) {}
+Point<T>::Point() : Point<T>(0, 0) {}
 
 template <typename T>
-Point::Point(T x, T y) : x(x), y(y) {}
+Point<T>::Point(T x, T y) : x(x), y(y) {}
 
 template <typename T>
 T Point<T>::get_x() 
@@ -44,7 +44,7 @@ void Point<T>::set_x(T _x)
 }
 
 template <typename T>
-void Point <T>::set_y(T _y)
+void Point<T>::set_y(T _y)
 {
     y = _y;
 }
@@ -56,7 +56,7 @@ void Point<T>::inc_x()
 }
 
 template <typename T>
-void Poin t<T>::dec_x()
+void Point<T>::dec_x()
 {
     x--;
 }

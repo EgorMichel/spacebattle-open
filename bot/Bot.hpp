@@ -11,7 +11,7 @@
 
 class Bot {
 public:
-    virtual void deploy(Field& field);
+    virtual void deploy(Field& field) = 0;
     virtual Point<int> shoot(ShotResult previousShot) = 0;
 };
 
